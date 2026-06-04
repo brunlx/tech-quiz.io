@@ -1,0 +1,6 @@
+# Firebase config (chave pública — segura pois as regras do banco protegem os dados)
+# js/firebase-config.js
+
+# Ambiente
+.env
+.env.local

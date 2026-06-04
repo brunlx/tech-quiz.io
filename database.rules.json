@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "rankings": {
+      ".read": true,
+      ".indexOn": ["pontos"],
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['apelido','pontos','total','tempo','tempoSegundos','nivel','data']) && newData.child('apelido').isString() && newData.child('apelido').val().length >= 2 && newData.child('apelido').val().length <= 16 && newData.child('pontos').isNumber() && newData.child('pontos').val() >= 0 && newData.child('pontos').val() <= 20 && newData.child('total').isNumber() && newData.child('tempo').isString() && newData.child('tempoSegundos').isNumber() && newData.child('tempoSegundos').val() >= 0 && newData.child('nivel').isString() && newData.child('data').isString()"
+      }
+    }
+  }
+}

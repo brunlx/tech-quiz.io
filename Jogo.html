@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Quiz — Jogando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="nivel-facil">
+    <div class="quiz-app">
+        <header class="quiz-topbar">
+            <div class="quiz-topbar__esquerda">
+                <a href="index.html" class="quiz-topbar__voltar" aria-label="Voltar ao início">← Início</a>
+                <span id="nivel-badge" class="quiz-topbar__nivel" data-nivel="facil">🌱 Fácil</span>
+            </div>
+            <h1 id="quiz-titulo" class="quiz-topbar__titulo">Modo Fácil</h1>
+            <div class="quiz-topbar__direita">
+                <span class="quiz-topbar__timer" aria-live="polite">
+                    <span class="quiz-topbar__timer-label">Tempo</span>
+                    <span id="timer-display">00:00</span>
+                </span>
+            </div>
+        </header>
+
+        <div class="quiz-progresso" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progresso do quiz">
+            <div class="quiz-progresso__barra">
+                <div id="barra-progresso" class="quiz-progresso__preenchimento"></div>
+            </div>
+            <p class="quiz-progresso__texto">
+                <span id="progresso-atual">0</span> de <span id="progresso-total">12</span> respondidas
+            </p>
+        </div>
+
+        <main class="quiz-main">
+            <form id="quiz-form" aria-label="Perguntas do quiz" novalidate>
+                <div id="quiz-list" class="quiz-list"></div>
+            </form>
+        </main>
+
+        <footer class="quiz-nav">
+            <button type="button" id="btn-anterior" class="btn btn--ghost" disabled>Anterior</button>
+            <button type="button" id="btn-proxima" class="btn">Próxima</button>
+            <button type="button" id="btn-finalizar" class="btn btn--destaque" hidden>Finalizar quiz</button>
+            <button type="button" id="btn-voltar" class="btn btn--ghost quiz-nav__sair">Sair</button>
+        </footer>
+    </div>
+
+    <div id="modal-resultado-overlay" class="modal-overlay" aria-hidden="true">
+        <div id="modal-resultado" class="modal modal--largo" role="dialog" aria-modal="true" aria-labelledby="modal-resultado-titulo">
+            <h2 id="modal-resultado-titulo" class="modal__titulo">Seu resultado</h2>
+            <div id="result-content"></div>
+            <div class="modal__acoes">
+                <button type="button" id="btn-fechar-modal" class="btn btn--ghost">Fechar</button>
+                <button type="button" id="btn-reiniciar" class="btn btn--destaque">Jogar de novo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-continuar-overlay" class="modal-overlay" aria-hidden="true">
+        <div id="modal-continuar" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-continuar-titulo">
+            <h2 id="modal-continuar-titulo" class="modal__titulo">Continuar de onde parou?</h2>
+            <p id="modal-continuar-texto">Encontramos um quiz em andamento. Deseja continuar?</p>
+            <div class="modal__acoes">
+                <button type="button" id="btn-continuar" class="btn btn--destaque">Continuar</button>
+                <button type="button" id="btn-novo-quiz" class="btn btn--ghost">Começar do zero</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/questions/easy.js"></script>
+    <script src="js/questions/medium.js"></script>
+    <script src="js/questions/hard.js"></script>
+    <script src="js/questions/index.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ranking-cloud.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js" defer></script>
+</body>
+</html>

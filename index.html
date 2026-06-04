@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Quiz — Escolha seu nível</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="pagina">
+        <header class="hero">
+            <div class="hero__texto">
+                <p class="hero__etiqueta">Quiz de tecnologia</p>
+                <h1 class="hero__titulo">Quanto você sabe de tech?</h1>
+                <p class="hero__subtitulo">
+                    Doze perguntas por rodada, com explicações ao final.
+                    Escolha a intensidade — o cenário muda com o nível.
+                </p>
+            </div>
+            <figure class="hero__figura" aria-hidden="true">
+                <img src="./img/brain-512758_1280.webp" alt="" width="280" height="220" loading="eager" decoding="async">
+            </figure>
+        </header>
+
+        <main>
+            <section class="apelido" aria-labelledby="apelido-titulo">
+                <h2 id="apelido-titulo" class="apelido__titulo">Apelido no ranking global</h2>
+                <p class="apelido__texto">Todos que jogarem no GitHub Pages verão este nome na lista.</p>
+                <input type="text" id="apelido-input" class="apelido__input"
+                    placeholder="Ex: brunlx" autocomplete="nickname" minlength="2" maxlength="16"
+                    aria-describedby="firebase-status">
+                <p id="firebase-status" class="firebase-status firebase-status--off" role="status"></p>
+            </section>
+
+            <section class="niveis" aria-labelledby="niveis-titulo">
+                <h2 id="niveis-titulo" class="niveis__titulo">Escolha a intensidade</h2>
+                <div id="nivel-opcoes" class="niveis__grid"></div>
+            </section>
+
+            <div class="acoes-secundarias">
+                <button type="button" id="btn-ranking" class="btn btn--ghost">Ver ranking</button>
+            </div>
+
+            <section class="sobre" aria-labelledby="sobre-titulo">
+                <h2 id="sobre-titulo" class="sobre__titulo">Sobre</h2>
+                <details class="sobre__details">
+                    <summary>Créditos e autor</summary>
+                    <p>Projeto educacional por <strong>Bruno</strong> — 1º ano (Informática A)</p>
+                    <p class="sobre__social">@brunlx.xz</p>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-ranking-overlay" class="modal-overlay" aria-hidden="true">
+        <div id="modal-ranking" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-ranking-titulo">
+            <h2 id="modal-ranking-titulo" class="modal__titulo">Ranking global</h2>
+            <div id="ranking-lista"></div>
+            <div class="modal__acoes">
+                <button type="button" id="btn-fechar-ranking" class="btn">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ranking-cloud.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/home.js" defer></script>
+</body>
+</html>
