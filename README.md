@@ -24,3 +24,5 @@ npx serve .
 - HTML / CSS / JavaScript
 - Firebase Realtime Database
 - GitHub Pages
+
+Me Siga @brunlx.xz
